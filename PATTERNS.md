@@ -21,3 +21,42 @@ sorumluluğu ayrı bir sınıfa taşındı.
 
 ### UML Diyagramı
 [Faz 1 UML](docs/diagrams/phase1-uml.png)
+
+
+
+
+## Faz 2: Decorator
+
+### Nerede Kullanıldı?
+LoggingDecorator sınıfınd kullanıldı. Mevcut bildirim sınıflarına 
+hiç dokunmadan loglama özelliği eklendi.
+
+### Neden Kullandım?
+Loglama özelliğini EmailNotification, SMSNotification ve 
+PushNotification sınıflarının içine yazmak OCP'yi ihlal ederdi. 
+Decorator ile mevcut kodu değiştirmeden yeni özellik ekledim.
+
+### Ne Kazandım?
+- Mevcut sınıflara dokunmadan yeni özellik eklendi
+- Loglama istenmeyen durumlarda decorator sarılmaz, esnek yapı
+- İleride şifreleme gibi yeni decorator'lar kolayca eklenebilir
+
+---
+
+## Faz 2: Facade
+
+### Nerede Kullanıldı?
+NotificationFacade sınıfında kullanıldı. Factory, Decorator ve bildirim 
+sınıflarının karmaşık yapısını tek bir arayüzden sunuyor.
+
+### Neden Kullandım?
+Sistemi kullanan kod her seferinde Factory'den nesne alıp 
+Decorator ile sarıp göndermek zorunda kalıyordu. Facade ile 
+bu karmaşıklık gizlendi.
+
+### Ne Kazandım?
+- Sistemi kullanmak çok basitleşti
+- sendWithLogging ve sendSimple ile iki farklı kullanım senaryosu
+- Alt sistemdeki değişiklikler dışarıyı etkilemiyor
+
+
