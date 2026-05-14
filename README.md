@@ -1,15 +1,16 @@
+## Konu Seçimi: A — Bildirim Sistemi
+Bildirim sistemini seçtim çünkü e-posta, SMS ve push bildirimleri 
+günlük hayatta herkesin tanıdığı bir yapı. Başlangıç kodundaki 
+if-else zinciri ve God Class sorunu tasarım örüntülerinin neden 
+gerekli olduğunu çok net gösteriyor. Bu konu Creational, Structural 
+ve Behavioral örüntülerin hepsine doğal bir zemin sağlıyor.
+
 # Bildirim Sistemi — Tasarım Örüntüleri Ödevi
 
 ## Projenin Ne Yaptığı
 Bu proje, e-posta, SMS ve push bildirimi gönderen bir sistemdir.
 Proje boyunca tasarım örüntüleri uygulanarak kod adım adım
 geliştirilmiştir. Her faz yeni bir örüntü katmanı eklenmiştir.
-
-## Konu Seçimi
-**A — Bildirim Sistemi**
-Tüm bildirim tipleri tek sınıfta if-else zincirleriyle yönetiliyordu.
-Bu yapı God Class sorununa yol açıyor ve yeni tip eklemek mevcut
-kodu kırıyordu. Tasarım örüntüleriyle bu sorunlar çözüldü.
 
 ## Kullanılan Tasarım Örüntüleri
 
@@ -37,7 +38,7 @@ Farklı gönderme senaryoları runtime'da değiştirilebilir.
 SingleNotificationStrategy tek kanala, MultiNotificationStrategy üç kanala gönderir.
 
 ## Mimari Diyagram
-![Mimari Diyagram](docs/diagrams/phase3-uml.png)
+![Mimari Diyagram](docs/diagrams/phase3-uml.png.drawio.png)
 
 ## Nasıl Çalıştırılır
 
