@@ -60,3 +60,44 @@ bu karmaşıklık gizlendi.
 - Alt sistemdeki değişiklikler dışarıyı etkilemiyor
 
 
+
+
+## Faz 3: Observer
+
+### Nerede Kullanıldı?
+NotificationFacade içinde observer listesi tutuluyor. 
+LogObserver ve StatisticsObserver bildirim gönderildikten 
+sonra otomatik tetikleniyor.
+
+### Neden Kullandım?
+Bildirim gönderildiğinde ilgili tüm bileşenlerin haberdar olması 
+gerekiyordu. Observer ile Facade'e hiç dokunmadan yeni observer 
+eklenebiliyor — OCP sağlandı.
+
+### Ne Kazandım?
+- Yeni observer eklemek için mevcut kodu değiştirmek gerekmiyor
+- Log ve istatistik sorumluluğu ayrı sınıflara taşındı
+- Sistem gerçekten genişletilebilir hale geldi
+
+---
+
+## Faz 3: Strategy
+
+### Nerede Kullanıldı?
+NotificationService içinde kullanıldı. SingleNotificationStrategy tek 
+kanala, MultiNotificationStrategy üç kanala birden gönderiyor.
+
+### Neden Kullandım?
+Farklı gönderme senaryoları runtime'da değişebilmeli. Strategy 
+ile yeni senaryo eklemek için mevcut kodu değiştirmek gerekmiyor.
+
+### Ne Kazandım?
+- Gönderme stratejisi runtime'da değiştirilebiliyor
+- Yeni strateji eklemek için mevcut kodu değiştirmek gerekmiyor
+- OCP en net bu örüntüde gösterildi
+
+### OCP Gösterimi
+Yeni bir strateji eklemek için sadece NotificationStrategy 
+interface'ini implement eden yeni bir sınıf yazmak yeterli.
+NotificationService veya NotificationFacade'e hiç 
+dokunmak gerekmiyor.
